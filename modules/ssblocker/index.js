@@ -21,6 +21,7 @@ $(document).ready(function () {
     }
   }
 
+  // user out of window
   $(window).on("blur", function () {
     showBlockScreen();
   });
@@ -29,6 +30,7 @@ $(document).ready(function () {
     blockScreenDialog.close();
   });
 
+  // keyboard blocker
   document.addEventListener("keyup", function (event) {
     // console.log(event.key);
     // console.log(event.code);
