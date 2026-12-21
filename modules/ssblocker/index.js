@@ -22,7 +22,7 @@ $(document).ready(function () {
   }
 
   $(window).on("blur", function () {
-    showBlockScreen()
+    showBlockScreen();
   });
 
   $(releaseBlockScreenBtn).on("click", function () {
@@ -30,16 +30,28 @@ $(document).ready(function () {
   });
 
   document.addEventListener("keyup", function (event) {
-    console.log(event.key)
-    console.log(event.code)
-    console.log(event.keyCode)
-    console.log(event.altKey)
+    // console.log(event.key);
+    // console.log(event.code);
+    // console.log(event.keyCode);
+    // console.log(event.altKey);
+    // console.log(event.unicode);
+    const blockedKeys = ["PrintScreen", "Meta"];
+
+    const blockedCodes = ["PrintScreen", "MetaLeft", "MetaRight"];
+
+    const blockedKeyCodes = [44];
+
+    const isMetaBlocked =
+      blockedCodes.some((bc) => bc.toLowerCase() === "meta") ||
+      blockedKeys.some((bk) => bk.toLowerCase() === "meta");
+
     if (
-      event.key === "PrintScreen" ||
-      event.code === "PrintScreen" ||
-      event.keyCode === 44
+        blockedKeys.includes(event.key) || 
+        blockedCodes.includes(event.code) ||
+        blockedKeyCodes.includes(event.keyCode) ||
+        event.metaKey === isMetaBlocked
     ) {
-        showBlockScreen();
+      showBlockScreen();
     }
   });
 });
