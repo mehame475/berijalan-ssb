@@ -1,96 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>PDF Pop-up Modal</title>
-  <style>
-    dialog {
-      width: 80vw;
-      height: 85vh;
-      border: none;
-      border-radius: 8px;
-      padding: 0;
-      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <title>PDF Pop-up Modal</title>
+    <style>
+      dialog {
+        width: 80vw;
+        height: 85vh;
+        border: none;
+        border-radius: 8px;
+        padding: 0;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px); /* Safari support */
+      }
 
-    dialog::backdrop {
-      background: rgba(0, 0, 0, 0.6);
-    }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.6);
+      }
 
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 16px;
-      background: #f4f4f4;
-      border-bottom: 1px solid #ddd;
-    }
+      .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 16px;
+        background: #f4f4f4;
+        border-bottom: 1px solid #ddd;
+      }
 
-    iframe {
-      width: 100%;
-      height: calc(100% - 45px); /* Subtracts header height */
-      border: none;
-    }
+      iframe {
+        width: 100%;
+        height: calc(100% - 45px); /* Subtracts header height */
+        border: none;
+      }
 
-    #block-screen {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background-color: rgba(0, 0, 0, 0.6); /* Semi-transparent dark backdrop */
-      backdrop-filter: blur(2px); /* Optional background blur */
-      z-index: 9999; /* Ensures it sits above all other elements */
-      display: none; /* Hidden by default */
-      justify-content: center;
-      align-items: center;
-      flex-direction: column;
-      color: #ffffff;
-      font-family: sans-serif;
-    }
-  </style>
-</head>
-<body>
+      #block-screen {
+        /* position: fixed;
+        top: 0;
+        left: 0; */
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(
+          0,
+          0,
+          0,
+          0.6
+        );
+        backdrop-filter: blur(2px);
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: #ffffff;
+        font-family: sans-serif;
+      }
 
-  <!-- Trigger Button -->
-  <button onclick="openPdf('./storages/sample.pdf')">View PDF</button>
+      #block-screen-content {
+        display: flex;
+        height: 100%;
+        justify-content: center; 
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Trigger Button -->
+    <button onclick="openPdf('./storages/sample.pdf')">View PDF</button>
 
-  <!-- Pop-up Modal -->
-  <dialog id="pdfModal">
-    <div class="modal-header">
-      <span>Document Preview</span>
-      <button onclick="closePdf()">Close ✕</button>
-    </div>
-    <iframe id="pdfFrame" src=""></iframe>
-  </dialog>
+    <!-- block screen  -->
+    <dialog id="block-screen">
+      <div id="block-screen-content">
+        <div>
+          <h4>The content is blocked...</h4>
+          <p>click on button...</p>
+  
+          <button id="release-block-screen">
+            Click here
+          </button>
+        </div>
+      </div>
+    </dialog>
 
-  <!-- block screen  -->
-  <div id="block-screen">
-    <p>the entire page is blocked...</p>
-  </div>
+    <!-- Pop-up Modal -->
+    <dialog id="pdfModal">
+      <div class="modal-header">
+        <span>Document Preview</span>
+        <button onclick="closePdf()">Close ✕</button>
+      </div>
+      <iframe id="pdfFrame" src=""></iframe>
+    </dialog>
 
-  <!-- <script src="https://jquery.com"></script> -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-  <script lang="javascript" type="text/javascript" src="../modules/ssblocker/index.js"></script>
-  <script>
-    const modal = document.getElementById('pdfModal');
-    const frame = document.getElementById('pdfFrame');
+    <!-- <script src="https://jquery.com"></script> -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script lang="javascript" type="text/javascript" src="../modules/ssblocker/index.js"></script>
+    <script>
+      const modal = document.getElementById("pdfModal");
+      const frame = document.getElementById("pdfFrame");
+      const blockScreen = document.getElementById("block-screen");
 
-    function openPdf(pdfUrl) {
-      frame.src = pdfUrl;
-      modal.showModal();
-    }
+      function sleep(ms) {
+        return new Promise((resolve) => setTimeout(resolve, ms));
+      }
 
-    function closePdf() {
-      modal.close();
-      frame.src = ''; // Clears the PDF from memory when closed
-    }
+      function openPdf(pdfUrl) {
+        frame.src = pdfUrl;
+        modal.showModal();
+      }
 
-    // Optional: Close when clicking outside the modal box
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closePdf();
-    });
-  </script>
+      function closePdf() {
+        modal.close();
+        frame.src = ""; // Clears the PDF from memory when closed
+      }
 
-</body>
+      // Optional: Close when clicking outside the modal box
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closePdf();
+      });
+    </script>
+  </body>
 </html>
