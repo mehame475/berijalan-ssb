@@ -3,7 +3,7 @@ $(document).ready(function () {
   const blockScreenDialog = document.querySelector("dialog#block-screen");
   const releaseBlockScreenBtn = $("#release-block-screen");
 
-  $(window).on("blur", function () {
+  function showBlockScreen() {
     const activeEl = document.activeElement;
     if (
       activeEl &&
@@ -19,6 +19,10 @@ $(document).ready(function () {
     if (isPdfOpen) {
       blockScreenDialog.showModal();
     }
+  }
+
+  $(window).on("blur", function () {
+    showBlockScreen()
   });
 
   $(releaseBlockScreenBtn).on("click", function () {
@@ -31,21 +35,7 @@ $(document).ready(function () {
       event.code === "PrintScreen" ||
       event.keyCode === 44
     ) {
-      const activeEl = document.activeElement;
-      if (
-        activeEl &&
-        activeEl.tagName === "IFRAME" &&
-        pdfModal.contains(activeEl)
-      ) {
-        return;
-      }
-
-      const isPdfOpen =
-        pdfModal instanceof jQuery ? pdfModal[0].open : pdfModal.open;
-
-      if (isPdfOpen) {
-        blockScreenDialog.showModal();
-      }
+        showBlockScreen();
     }
   });
 });
